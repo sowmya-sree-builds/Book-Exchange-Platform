@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Loop — Exchange, Read, Return, Repeat</title>
+  <style>
+    :root {
+      --bg-light: #fce6e3;
+      --primary: #c49a6c;
+      --primary-dark: #8b5e34;
+      --text-main: #491c1c;
+      --text-muted: #7c6a58;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-light), #fff);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: var(--white);
+      box-shadow: 0 4px 10px rgba(139, 94, 52, 0.15);
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      background: linear-gradient(135deg, #fde7e7, #fff);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      color: var(--primary-dark);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .cta {
+      display: inline-block;
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .cta:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .hero img {
+      flex: 1;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(62, 42, 26, 0.2);
+    }
+
+    /* Categories Section */
+    .categories {
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .categories h2 {
+      font-size: 36px;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .categories p {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .category-card {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(62, 42, 26, 0.1);
+      text-align: center;
+      padding: 30px 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(139, 94, 52, 0.2);
+    }
+
+    .category-card .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .category-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    /* Popular Books Section */
+    .section {
+    text-align: center;
+    padding: 60px 40px;
+    background: linear-gradient(135deg, #fff, #fce6e3);
+    }
+
+    .section h3 {
+    font-size: 34px;
+    color: var(--primary-dark);
+    margin-bottom: 40px;
+    font-weight: 700;
+    }
+
+    .books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    align-items: stretch;
+    }
+
+    .book-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(139, 94, 52, 0.15);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    }
+
+    .book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(139, 94, 52, 0.25);
+    }
+
+    .book-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--primary);
+    }
+
+    .book-info {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    }
+
+    .book-info h4 {
+    font-size: 20px;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    }
+
+    .book-info p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 8px;
+    }
+
+    .genre {
+    display: inline-block;
+    background: var(--bg-light);
+    color: var(--primary-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    }
+
+    .rating {
+    color: gold;
+    font-size: 16px;
+    margin-bottom: 6px;
+    }
+
+    .status {
+    font-weight: 600;
+    color: green;
+    margin-bottom: 12px;
+    }
+
+    .status.exchanged {
+    color: red;
+    }
+
+    .book-info .btn {
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+    }
+
+    .book-info .btn:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+    }
+
+    /* Login Section */
+    .login-section,
+    .signup-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #fff, #fce6e3);
+    }
+
+    .login-container,
+    .signup-container {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(62, 42, 26, 0.1);
+      padding: 50px;
+      width: 400px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 40px;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .login-container h1,
+    .signup-container h1 {
+      font-size: 28px;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .login-container p,
+    .signup-container p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 6px rgba(196, 154, 108, 0.3);
+    }
+
+    button {
+      background: var(--primary-dark);
+      color: var(--white);
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .alt {
+      margin-top: 15px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .alt a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .alt a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    /* Explore Button Styling */
+    .categories .btn {
+    display: inline-block;
+    margin-top: 40px;
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(139, 94, 52, 0.2);
+    }
+
+    .categories .btn:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 94, 52, 0.3);
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="book genre's page.html">Categories</a>
+    <a href="Login-form page.html">Login</a>
+    <a href="sign-up page.html">Sign Up</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Welcome to Book Loop</h1>
+      <p>📚 Exchange → 📖 Read → 🔁 Return → ♻️ Repeat.<br />
+        Connect minds through stories — exchange, read, and share the joy of endless learning.</p>
+      <a href="sign-up page.html" class="cta">Join the Loop</a>
+    </div>
+    <img src="https://www.pixelstalk.net/wp-content/uploads/2016/06/Books-HD-Wallpaper-pictures-hd.jpg" alt="Books">
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="categories">
+    <h2>Explore Book Categories</h2>
+    <p>Find your next great read — from timeless classics to modern favorites!</p>
+    <div class="category-grid">
+      <div class="category-card"><div class="icon">📖</div><h3>Fiction</h3><p>Dive into stories that spark imagination.</p></div>
+      <div class="category-card"><div class="icon">🧠</div><h3>Science</h3><p>Explore discoveries and innovations.</p></div>
+      <div class="category-card"><div class="icon">💼</div><h3>Business</h3><p>Learn strategies, success, and leadership.</p></div>
+      <div class="category-card"><div class="icon">❤️</div><h3>Romance</h3><p>Feel the warmth of love and connection.</p></div>
+      <div class="category-card"><div class="icon">🕵️‍♀️</div><h3>Mystery</h3><p>Unravel thrilling secrets and suspense.</p></div>
+      <div class="category-card"><div class="icon">🌍</div><h3>Travel</h3><p>Journey through places and experiences.</p></div>
+      <div class="category-card"><div class="icon">🧘‍♀️</div><h3>Self-Help</h3><p>Grow, reflect, and find motivation.</p></div>
+      <div class="category-card"><div class="icon">👶</div><h3>Children</h3><p>Colorful stories for young readers.</p></div>
+    </div>
+    <a href="book genre's page.html" class="btn">Join the Exploration Now</a>
+
+  </section>
+
+  
+  <section class="section">
+    <h3>Popular Books on the Platform</h3>
+    <div class="books">
+      <div class="book-card">
+        <img src="https://i.imgur.com/3h5cS8J.jpg" alt="The Silent Patient">
+        <div class="book-info">
+          <h4>The Silent Patient</h4>
+          <p>by Alex Michaelides</p>
+          <span class="genre">Thriller</span><br>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="status">Available</p>
+          <button class="btn">Add to Exchange</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="https://i.imgur.com/XcK5XcV.jpg" alt="Atomic Habits">
+        <div class="book-info">
+          <h4>Atomic Habits</h4>
+          <p>by James Clear</p>
+          <span class="genre">Self-Help</span><br>
+          <div class="rating">⭐⭐⭐⭐☆</div>
+          <p class="status exchanged">Exchanged</p>
+          <button class="btn">Add to Exchange</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="https://i.imgur.com/qUJjPAd.jpg" alt="The Alchemist">
+        <div class="book-info">
+          <h4>The Alchemist</h4>
+          <p>by Paulo Coelho</p>
+          <span class="genre">Fiction</span><br>
+          <div class="rating">⭐⭐⭐⭐⭐</div>
+          <p class="status">Available</p>
+          <button class="btn">Add to Exchange</button>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="https://i.imgur.com/6Ssjbpr.jpg" alt="Rich Dad Poor Dad">
+        <div class="book-info">
+          <h4>Rich Dad Poor Dad</h4>
+          <p>by Robert Kiyosaki</p>
+          <span class="genre">Finance</span><br>
+          <div class="rating">⭐⭐⭐⭐☆</div>
+          <p class="status">Available</p>
+          <button class="btn">Add to Exchange</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>© 2025 Book Loop — Read. Exchange. Repeat.</footer>
+</body>
+</html>
